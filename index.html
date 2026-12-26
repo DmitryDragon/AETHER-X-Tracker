@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d1d">
+<title>AETHER X — Project Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1d;--panel:#111a31;--line:#263655;--text:#eef4ff;--muted:#91a2c4;--cyan:#54dcf5;--violet:#9d7cff;--green:#62dfb0;--amber:#f5c46b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#17416b55,transparent 35%),radial-gradient(ellipse at 95% 8%,#613a8b44,transparent 30%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,var(--cyan),var(--violet));font-size:23px;color:#07101f}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 11px;color:var(--muted);font-size:11px}.hero,.panel,.stream{background:#111a31d9;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 50px #0003}.hero{padding:24px;margin-bottom:15px;background:linear-gradient(115deg,#183d62dd,#322653dd)}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.12;margin:9px 0}.hero p{color:#c1cee8;margin:0;max-width:650px}.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-bottom:18px}.panel{padding:18px}.panel h2{font-size:14px;margin:0 0 12px}.big{font-size:32px;font-weight:750}.muted{color:var(--muted);font-size:11px}.track{height:9px;background:#ffffff13;border-radius:20px;overflow:hidden;margin:12px 0}.track span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:20px;width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.stream{padding:17px}.stream h3{margin:0 0 3px;font-size:15px}.stream>p{margin:0 0 13px;color:var(--muted);font-size:11px;min-height:32px}.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid #263655aa}.task:first-of-type{border-top:0}.task input{accent-color:#58dff4;width:17px;height:17px;margin:2px 0 0;flex:0 0 auto}.task label{flex:1;cursor:pointer;font-size:12px}.task small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.task select{max-width:112px;background:#0b1327;border:1px solid var(--line);color:#dbe7ff;border-radius:9px;padding:6px;font-size:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.btn{border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:#172440;color:var(--text);font:inherit;font-size:11px}.btn.primary{background:linear-gradient(100deg,#1d9fbd,#7054d8);border:0}.note{border:1px solid #f5c46b44;background:#f5c46b0d;color:#f4d99e;border-radius:13px;padding:12px;font-size:11px}.footer{text-align:center;color:#7283a7;font-size:10px;padding:24px 0 8px}@media(max-width:720px){.wrap{padding:13px}.stats{grid-template-columns:1fr 1fr}.stats .panel:first-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{max-width:125px;text-align:center}.hero{padding:20px}.stream>p{min-height:0}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div><div><b>AETHER X</b><small>PROJECT TRACKER</small></div></div><span class="pill">Локальный режим · сохранение на устройстве</span></header>
+<section class="hero"><div class="eyebrow">PROJECT OVERVIEW</div><h1>Разработка под контролем.</h1><p>Здесь собраны основные направления AETHER X. Меняй статусы задач — показатели пересчитаются автоматически.</p></section>
+<section class="stats">
+<div class="panel"><h2>Предварительная готовность</h2><div class="big" id="estimate">—%</div><div class="track"><span id="estimateBar"></span></div><div class="muted">В работе = 50%, завершено = 100%.</div></div>
+<div class="panel"><h2>Подтверждено</h2><div class="big" id="verified">0%</div><div class="muted">Только проверенные задачи.</div></div>
+<div class="panel"><h2>Задачи</h2><div class="big" id="counts">0 / 0</div><div class="muted">Завершено / всего.</div></div>
+</section>
+<div class="actions"><button class="btn primary" id="refresh">↻ Пересчитать</button><button class="btn" id="reset">Сбросить локальные изменения</button></div>
+<div class="note">Это самостоятельная версия без сервера: она работает сразу и хранит изменения в браузере этого устройства. GitHub и CI пока не подключены, поэтому новые коммиты и проверки автоматически здесь не появляются.</div>
+<section class="grid" id="streams" style="margin-top:16px"></section>
+<div class="footer">AETHER X · TEMPORARY DEVELOPMENT TRACKER · <span id="saved">Готов к работе</span></div>
+</div>
+<script>
+const initial=[
+{id:"ai",name:"AETHER AI",desc:"Чат, контекст, интеграции и функции помощника",tasks:[["Основной сценарий чата","in_progress"],["История и сохранение диалогов","in_progress"],["Стабильная интеграция провайдера","in_progress"],["Анализ файлов","not_started"]]},
+{id:"engine",name:"AETHER Engine",desc:"Маршрутизация, управление моделями и API",tasks:[["Маршрутизация запросов","in_progress"],["Стабильный API-контракт","in_progress"]]},
+{id:"client",name:"Приложения",desc:"Android, iOS и настольные платформы",tasks:[["Начальный общий интерфейс приложения","done"],["Подключение интерфейса к API","in_progress"],["Сборки и выпуск","not_started"]]},
+{id:"studio",name:"Media Studio",desc:"Создание и редактирование фото, видео и аудио",tasks:[["Генерация изображений","not_started"],["Генерация и монтаж видео","not_started"]]},
+{id:"quality",name:"Безопасность и качество",desc:"Тесты, защита данных и стабильность",tasks:[["Полный проверенный набор тестов","in_progress"],["Проверка безопасности","in_progress"]]},
+{id:"nova",name:"AETHER Nova",desc:"Собственная модель, обучение и оценка качества",tasks:[["Собственный токенизатор и архитектура","not_started"],["Обучение с нуля","not_started"],["Оценка и проверка модели","not_started"]]}
+];
+const key="aether-x-tracker-v1";let data;
+try{data=JSON.parse(localStorage.getItem(key))||initial}catch{data=initial}
+const labels={not_started:"Не начато",in_progress:"В работе",done:"Завершено"};
+function save(){try{localStorage.setItem(key,JSON.stringify(data));document.getElementById("saved").textContent="Сохранено локально · "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}catch{document.getElementById("saved").textContent="Не удалось сохранить в браузере"}}
+function render(){
+let total=0,score=0,done=0,verified=0;const root=document.getElementById("streams");root.innerHTML="";
+data.forEach((s,si)=>{let localTotal=s.tasks.length,localScore=0;const card=document.createElement("article");card.className="stream";const h=document.createElement("h3");h.textContent=s.name;card.append(h);const p=document.createElement("p");p.textContent=s.desc;card.append(p);
+s.tasks.forEach((t,ti)=>{total++;let v=t[1]==="done"?1:t[1]==="in_progress"?.5:0;score+=v;localScore+=v;if(t[1]==="done")done++;const row=document.createElement("div");row.className="task";const label=document.createElement("label");label.textContent=t[0];label.htmlFor="t"+si+"-"+ti;const small=document.createElement("small");small.textContent=labels[t[1]];label.append(small);const select=document.createElement("select");select.id="t"+si+"-"+ti;select.setAttribute("aria-label","Статус: "+t[0]);[["not_started","Не начато"],["in_progress","В работе"],["done","Завершено"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;select.append(o)});select.value=t[1];select.addEventListener("change",()=>{data[si].tasks[ti][1]=select.value;save();render()});row.append(label,select);card.append(row)});
+const foot=document.createElement("div");foot.className="muted";foot.textContent=Math.round(localScore/localTotal*100)+"% предварительно";card.append(foot);root.append(card)});
+const pct=total?Math.round(score/total*100):0;document.getElementById("estimate").textContent=pct+"%";document.getElementById("estimateBar").style.width=pct+"%";document.getElementById("verified").textContent="0%";document.getElementById("counts").textContent=done+" / "+total;
+}
+document.getElementById("refresh").addEventListener("click",render);
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Сбросить все локальные изменения и вернуть исходные статусы?")){data=JSON.parse(JSON.stringify(initial));save();render()}});
+render();
+</script></body></html>
